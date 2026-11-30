@@ -1,290 +1,363 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Pierre Parodi - Portfolio</title>
-    <meta name="description" content="Portfolio de Pierre Parodi - Étudiant en Double Licence Maths-Informatique" />
+    <title>Pierre Parodi - sound, signal & image</title>
+    <meta name="description" content="Pierre Parodi, engineering student at ENSEEIHT (Image & Multimedia) and composer. Inverse audio synthesis, signal processing, deep learning. Looking for an audio R&D internship from June 2027." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pierre Parodi - sound, signal & image" />
+    <meta property="og:description" content="Engineering student (ENSEEIHT, Image & Multimedia) and composer. Tools that give control back to the artist." />
+    <meta property="og:url" content="https://ctrlpierre.github.io/" />
+    <meta property="og:image" content="https://ctrlpierre.github.io/assets/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-dark.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-light.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="assets/img/favicon-dark.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-    <link rel="icon" type="image/png" href="sign_black.png" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/png" href="sign_white.png" media="(prefers-color-scheme: dark)">
   <body>
-    <canvas id="matrix-canvas"></canvas>
+    <!-- Fonds animés : lignes de code DSP qui s'écrivent, et le TD-3 en ASCII -->
+    <canvas id="code-canvas" aria-hidden="true"></canvas>
+    <div id="ascii-layer" aria-hidden="true"></div>
 
-    <header class="header">
-      <div class="header__content">
-        <div class="header__brand">
-          <div class="header__logo-container">
-            <span class="header__logo-sub">Pierre Parodi</span>
-          </div>
-          
-          <div class="header__socials">
-            <a href="https://linkedin.com/in/pierre-parodi" target="_blank" class="header__social-link">
-              <img src="./assets/png/linkedin-ico.png" alt="LinkedIn" class="header__social-icon" />
-            </a>
-            <a href="https://github.com/ctrlpierre" target="_blank" class="header__social-link">
-              <img src="./assets/png/github-ico.png" alt="GitHub" class="header__social-icon" />
-            </a>
-          </div>
-        </div>
-        <div class="header__main">
-          <ul class="header__links">
-            <li class="header__link-wrapper"><a href="./index.html#home" class="header__link"> Menu </a></li>
-            <li class="header__link-wrapper"><a href="./index.html#about" class="header__link"> À propos </a></li>
-            <li class="header__link-wrapper"><a href="./index.html#projects" class="header__link"> Projets </a></li>
-            <li class="header__link-wrapper"><a href="./index.html#cv" class="header__link"> CV </a></li>
-          </ul>
-          <div class="header__main-ham-menu-cont">
-            <img src="./assets/svg/ham-menu.svg" alt="hamburger menu" class="header__main-ham-menu" />
-            <img src="./assets/svg/ham-menu-close.svg" alt="hamburger menu close" class="header__main-ham-menu-close d-none" />
-          </div>
+    <a class="skip" href="#presentation" data-i18n="skip">Skip to content</a>
+
+    <!-- ================================================================ EN-TÊTE -->
+    <header class="hdr">
+      <div class="hdr__brand">
+        <a href="#top" class="hdr__logo" aria-label="Pierre Parodi - back to top">
+          <span class="sig" aria-hidden="true"></span>
+        </a>
+        <div class="hdr__social">
+          <a href="https://github.com/ctrlpierre" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/pierre-parodi" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
         </div>
       </div>
-      <div class="header__sm-menu">
-        <div class="header__sm-menu-content">
-          <ul class="header__sm-menu-links">
-            <li class="header__sm-menu-link"><a href="./index.html#home"> Menu </a></li>
-            <li class="header__sm-menu-link"><a href="./index.html#about"> À propos </a></li>
-            <li class="header__sm-menu-link"><a href="./index.html#projects"> Projets </a></li>
-            <li class="header__sm-menu-link"><a href="./index.html#cv"> CV </a></li>
-          </ul>
+      <nav class="hdr__nav" aria-label="Sections">
+        <a href="#presentation" data-i18n="nav.presentation">About</a>
+        <a href="#projets" data-i18n="nav.projets">Projects</a>
+        <a href="#parcours" data-i18n="nav.parcours">Path</a>
+        <a href="#cv">CV</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="hdr__right">
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="fr" aria-pressed="false">FR</button>
         </div>
+        <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
       </div>
     </header>
 
-    <section id="home" class="home-hero">
-      <div class="home-hero__content">
-        <h1 class="heading-primary">Pierre Parodi</h1>
-        <h1 class="heading-secondary">Étudiant 2A à l'ENSEEIHT, Sciences du Numérique</h1>
-        <h1 class="heading-ter">Parcours Image & Multimédia</h1>
-        <div class="home-hero__info">
-          <p class="text-primary">
-            Passionné par la modélisation numérique, l'audio et les systèmes complexes. 
-            Déterminé à concevoir des solutions innovantes dans le domaine de la R&D Audio.
-          </p>
-        </div>
-        <div class="home-hero__cta">
-          <a href="./#projects" class="btn btn--bg">Mes Projets</a>
-        </div>
-
-        <div class="home-hero__experience-container">
-          
-          <!-- Compartiment 1 : Études -->
-          <div class="home-hero__compartment">
-            <h4 class="home-hero__compartment-title">Formation</h4>
-            <div class="home-hero__logos">
-              
-              <a href="https://www.enseeiht.fr/fr/index.html" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/png/n7.png" alt="ENSEEIHT" class="home-hero__logo" />
-              </a>
-              
-              <a href="https://www.utoulouse.fr/decouvrir-nos-diplomes/licence-parcours-mathematiques-informatique-en-double-licence-midl" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/png/paulsab.png" alt="Université Paul Sabatier" class="home-hero__logo" />
-              </a>
-              
-            </div>
-          </div>
-
-          <!-- Compartiment 2 : Travail / Expérience -->
-          <div class="home-hero__compartment">
-            <h4 class="home-hero__compartment-title">Expérience</h4>
-            <div class="home-hero__logos">
-              
-              <a href="https://www.aria-seprolec.fr/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/png/aria.png" alt="ARIA Électronique" class="home-hero__logo" />
-              </a>
-              
-              <a href="https://www.irit.fr/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/png/irit.png" alt="IRIT" class="home-hero__logo" />
-              </a>
-              
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <section id="about" class="about sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">À propos de moi</span>
-          <span class="heading-sec__sub">
-            Mon parcours, mes compétences et mes centres d'intérêt.      
-          </span>
-        </h2>
-        <div class="about__content">
-          <div class="about__content-main">
-            <h3 class="about__content-title">Mon parcours et mes objectifs</h3>
-            <div class="about__content-details">
-              
-              <!-- Courte introduction avec un espacement accentué en bas (3.5rem au lieu du standard) -->
-              <p class="about__content-details-para" style="margin-bottom: 3.5rem;">
-                Étudiant et compositeur passionné par le son et le traitement d'images, je lie constamment approche <strong>artistique et scientifique</strong> pour développer les outils de création et de modélisation de demain. Voici mon parcours :
-              </p>
-
-              <!-- Détail du parcours avec les établissements en plus gros (1.15em) -->
-              <p class="about__content-details-para" style="margin-bottom: 2rem;">
-                <strong style="font-size: 1.3em;">- ENSEEIHT (INP Toulouse)</strong>, <em>Toulouse, France (2026 - Présent)</em><br>
-                Élève Ingénieur 2A en Sciences du Numérique, Spécialité Image & Multimédia.
-              </p>
-
-              <p class="about__content-details-para" style="margin-bottom: 2rem;">
-                <strong style="font-size: 1.3em;">- Double Licence Mathématiques & Informatique</strong>, <em>Université de Toulouse (2023 - 2026)</em><br>
-                Matières clés : Calculs & Équations Différentielles, Statistiques Inférentielles, Analyse, Algèbre Linéaire, Algorithmique, IA, Systèmes, Réseaux.
-              </p>
-
-              <p class="about__content-details-para" style="margin-bottom: 2rem;">
-                <strong style="font-size: 1.3em;">- Baccalauréat Général</strong>, <em>Lycée Gabriel Fauré, Foix (2022 - 2023)</em><br>
-                Spécialités Mathématiques (19/20) et NSI (20/20) obtenu avec la mention Très Bien.
-              </p>
-              
-            </div>
-          </div>
-          <div class="about__content-skills">
-            <h3 class="about__content-title">Langages & Outils</h3>
-            <div class="skills">
-              <div class="skills__skill">Python</div>
-              <div class="skills__skill">C</div>
-              <div class="skills__skill">Java</div>
-              <div class="skills__skill">Assembly x64</div>
-              <div class="skills__skill">OCaml & ROCQ</div>
-              <div class="skills__skill">Git</div>
-              <div class="skills__skill">LaTeX</div>
-              <div class="skills__skill">Unix</div>
-              <div class="skills__skill">SQL & VBA</div>
-              <div class="skills__skill">GMAO</div>
-            </div>
-            <h3 class="about__content-title">Matières Clés</h3>
-            <div class="skills">
-              <div class="skills__skill">Analyse</div>
-              <div class="skills__skill">Algèbre Linéaire</div>
-              <div class="skills__skill">Probas</div>
-              <div class="skills__skill">IA</div>
-              <div class="skills__skill">Stats Inférentielles</div>
-              <div class="skills__skill">Complexité & Algorithmique</div>
-              <div class="skills__skill">Système & Réseaux</div>
-            </div>
-            <h3 class="about__content-title">Centres d'Intérêt</h3>
-            <div class="skills">
-              <div class="skills__skill">MAO (Ableton & FL Studio)</div>
-              <div class="skills__skill">Sound Design</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="projects sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg">
-          <span class="heading-sec__main">Projets & Expériences</span>
-          <span class="heading-sec__sub">
-            Découvrez comment j'applique mes connaissances théoriques à des problématiques concrètes.
-          </span>
-        </h2>
-
-        <div class="projects__content">
-          <div class="projects__row">
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">Stage de Recherche : Synthèse Audio Inverse</h3>
-              <h3 class="projects__row-content-subtitle"><em>LABORATOIRE IRIT - ENCARDÉ PAR JULIE MAUCLAIR</em></h3>
-              <p class="projects__row-content-desc">
-                Tandis que l’IA tend aujourd'hui vers la génération audio directe, ce projet propose une approche alternative - un outil capable de traduire un son existant en un patch de synthétiseur. L’enjeu est de restituer le contrôle à l’artiste, lui permettant de modeler ses sonorités pour préserver sa liberté créative.
-              </p>
-              <div class="projects__buttons-container">
-                <a href="https://github.com/ctrlpierre/synth-param-inference" class="btn btn--med dynamicBgClr">Voir le dépôt</a>
-                <a href="Synthèse_Audio_Inverse_RAPPORT.pdf" class="btn btn--med dynamicBgClr">Voir le rapport</a>
-              </div>
-            </div>
-          </div>
-          <div class="projects__row">
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">Étude Approfondie des Fonctions Gamma & Bêta</h3>
-              <h3 class="projects__row-content-subtitle"><em>UNIVERSITÉ DE TOULOUSE - ENCARDÉ PAR PATRICE LASSÈRE</em></h3>
-              <p class="projects__row-content-desc">
-                Analyse théorique poussée de fonctions spéciales : définitions intégrales, prolongement analytique, démonstration de théorèmes fondamentaux, différentes applications et rédaction d'un rapport scientifique de 40 pages en LaTeX. Ce projet est un travail de groupe réalisé avec Bastien Babu et Jérémy Claux.
-              </p>
-              <a href="Exploration des fonctions Gamma et Bêta.pdf" class="btn btn--med dynamicBgClr">Voir le projet</a>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="cv" class="cv sec-pad">
-      <div class="main-container">
-        
-        <div class="cv__layout">
-          
-          <!-- Colonne gauche : Texte et Bouton -->
-          <div class="cv__text-content">
-            <h2 class="heading heading-sec" style="margin-bottom: 4rem;">
-              <span class="heading-sec__main">Mon CV</span>
-              <span class="heading-sec__sub">
-                Consultez mon parcours plus en profondeur en téléchargant mon CV !
-              </span>
-            </h2>
-            
-            <a href="CV_Pierre_Parodi.pdf" download="CV_Pierre_Parodi.pdf" class="btn btn--bg dynamicBgClr">Télécharger le CV</a>
-          </div>
-
-          <!-- Colonne droite : Aperçu PDF réduit et protégé -->
-          <div class="cv__preview-container">
-            <!-- toolbar=0 cache l'interface du navigateur -->
-            <img src="CV_Pierre_Parodi.png" alt="Aperçu du CV" class="cv__image">
-            <!-- Calque invisible pour empêcher la sélection et le clic droit -->
-            <div class="cv__overlay"></div>
-          </div>
-          
-        </div>
-        
-      </div>
-    </section>
-
-    <footer class="main-footer">
-      <div class="main-container">
-        <div class="main-footer__upper">
-          <div class="main-footer__row main-footer__row-1">
-            <h2 class="heading heading-sm main-footer__heading-sm"><span>Réseaux</span></h2>
-            <div class="main-footer__social-cont">
-              <a target="_blank" rel="noreferrer" href="https://linkedin.com/in/pierre-parodi">
-                <img class="header__social-icon" src="./assets/png/linkedin-ico.png" alt="LinkedIn" />
-              </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/ctrlpierre">
-                <img class="header__social-icon" src="./assets/png/github-ico.png" alt="GitHub" />
-              </a>
-            </div>
-          </div>
-          <div class="main-footer__row main-footer__row-2">
-            <h4 class="heading heading-sm text-lt">Pierre Parodi</h4>
-            <p class="main-footer__short-desc">
-              Étudiant 2A à l'ENSEEIHT, Sciences du Numérique. Passionné d'audio numérique.</br><em>Toulouse, France</em>
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/effects/AsciiEffect.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    
-    <script src="./3d-background.js"></script>
-    <script src="./index.js"></script>
-    <script src="./bg-scintillement.js"></script>
-
-    <!-- Modale pour le zoom du CV -->
-    <div id="cv-modal" class="cv-modal">
-      <span class="cv-modal__close">&times;</span>
-      <img class="cv-modal__content" id="cv-modal-img" alt="Zoom du CV de Pierre Parodi">
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="#presentation"><span data-i18n="nav.presentation">About</span></a>
+        <a href="#projets"><span data-i18n="nav.projets">Projects</span></a>
+        <a href="#parcours"><span data-i18n="nav.parcours">Path</span></a>
+        <a href="#outils"><span data-i18n="nav.outils">Instruments</span></a>
+        <a href="#cv">CV</a>
+        <a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
+      </nav>
+      <p class="menu__foot"><a href="https://www.linkedin.com/in/pierre-parodi" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a> <a href="https://github.com/ctrlpierre" target="_blank" rel="noopener">GitHub <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></p>
     </div>
 
+    <main>
+      <!-- ================================================================ 00 · OUVERTURE -->
+      <section id="top" class="hero">
+        <h1 class="hero__name" aria-label="Pierre Parodi">Pierre Parodi</h1>
+        <p class="hero__role" data-i18n="hero.role">Engineering student · ENSEEIHT · Computer Science - Image &amp; Multimedia</p>
+        <p class="hero__tagline" data-i18n="hero.tagline">giving control<br />back to the artist.</p>
+        <a href="#contact" class="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span data-i18n="hero.status">Looking for an internship - 2 to 3 months from June 2027 · audio R&amp;D, music tech</span>
+        </a>
+      </section>
+
+      <!-- ================================================================ 01 · MANIFESTE -->
+      <section id="presentation" class="manifesto sec">
+        <div class="manifesto__text" data-scrub>
+          <p data-i18n="man.p1">My name is Pierre. An engineering student and a composer, I live between two screens: the one where you write equations, and the one where you turn knobs.</p>
+          <p data-i18n="man.p2">AI can now generate sound. I would rather build the opposite: tools that listen to a sound and hand the artist back the settings that gave birth to it - so they stay in control of their material.</p>
+          <p data-i18n="man.p3">Signal processing, deep learning, mathematics: these are my instruments. Music remains the score.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================ 02 · PROJETS -->
+      <section id="projets" class="projects">
+        <header class="projects__head sec">
+          <h2 class="big-title"><span data-i18n="proj.title">My projects</span></h2>
+          <p class="lede" data-i18n="proj.lede">Four works, shown with their actual results. Move your mouse over them: colour only appears where you look.</p>
+        </header>
+
+        <!-- Projet 01 : synthèse audio inverse -->
+        <!-- Les travaux partagent un seul rond de curseur (main.js) : il passe d'un projet à l'autre sans être coupé -->
+        <div class="works">
+        <article class="project" id="p-synth">
+          <div class="project__text">
+            <p class="project__idx mono-label"><span data-i18n="p1.when">Research internship · Jan.–June 2026</span></p>
+            <h3 class="project__title" data-i18n="p1.title">Inverse audio synthesis</h3>
+            <p class="project__ctx mono-label" data-i18n="p1.ctx">IRIT lab, SAMoVA team - supervised by Julie Mauclair</p>
+            <p class="project__desc" data-i18n="p1.desc">A neural network that listens to a synthesizer sound and recovers the settings that produced it: waveform, filter, envelope. Where generative AI outputs raw audio, this tool hands the <em>patch</em> back to the artist - editable, playable, theirs.</p>
+            <dl class="figures">
+              <div><dt>10&nbsp;000</dt><dd data-i18n="p1.f1">sounds generated and validated with Pyo</dd></div>
+              <div><dt>95,8&nbsp;%</dt><dd data-i18n="p1.f2">of filters recognised on 2,000 test sounds</dd></div>
+              <div><dt>66&nbsp;%</dt><dd data-i18n="p1.f3">of waveforms (6 classes, chance: 17%)</dd></div>
+            </dl>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>Pyo</li><li>DSP</li><li>CNN</li></ul>
+            <div class="project__links">
+              <a class="btn" href="Synthèse_Audio_Inverse_RAPPORT.pdf" target="_blank" rel="noopener"><span data-i18n="p1.report">Read the report</span> <small>PDF · 31 p.</small></a>
+              <a class="btn btn--ghost" href="https://github.com/ctrlpierre/synth-param-inference" target="_blank" rel="noopener"><span data-i18n="repo">GitHub repository</span> <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+            </div>
+          </div>
+          <figure class="project__visual panel">
+            <div class="cm" data-cm>
+              <div class="cm__tabs" role="tablist">
+                <button type="button" role="tab" data-cm-tab="osc" aria-selected="true"><span data-i18n="cm.osc">Waveform</span> <b>66&nbsp;%</b></button>
+                <button type="button" role="tab" data-cm-tab="filt" aria-selected="false"><span data-i18n="cm.filt">Filter</span> <b>95,8&nbsp;%</b></button>
+              </div>
+              <div class="cm__grid" data-cm-grid></div>
+              <p class="cm__note" data-cm-note aria-live="polite"></p>
+            </div>
+            <figcaption class="viz__cap" data-i18n="cm.cap">The model’s actual confusion matrices (test set, 2,000 sounds). Rows: true class - columns: prediction. Hover a cell.</figcaption>
+          </figure>
+        </article>
+
+        <!-- Projet 02 : analyse du geste sportif -->
+        <article class="project project--flip" id="p-pose">
+          <div class="project__text">
+            <p class="project__idx mono-label"><span data-i18n="p2.when">Group project · Jan. 2026</span></p>
+            <h3 class="project__title" data-i18n="p2.title">Motion, as data</h3>
+            <p class="project__ctx mono-label" data-i18n="p2.ctx">Computer vision - with B. Babu, J. Claux, D. Qassemyar</p>
+            <p class="project__desc" data-i18n="p2.desc">Extracting the biomechanics of a tennis forehand from a single video: detecting 17 body keypoints, wrist speed and acceleration, then predicting how the movement continues with a recurrent network. Plus an honest look at the limits of 2D analysis.</p>
+            <dl class="figures">
+              <div><dt>378</dt><dd data-i18n="p2.f1">frames analysed, 17 keypoints each (HRNet-W48)</dd></div>
+              <div><dt>166</dt><dd data-i18n="p2.f2">px/frame: peak wrist speed, at impact</dd></div>
+              <div><dt>27,6&nbsp;px</dt><dd data-i18n="p2.f3">error (RMSE) of the trajectory predicted by the LSTM</dd></div>
+            </dl>
+            <ul class="tags"><li>Python</li><li>OpenCV</li><li>MMPose</li><li>TensorFlow</li></ul>
+            <div class="project__links">
+              <a class="btn btn--ghost" href="https://github.com/ctrlpierre/sports-motion-analysis" target="_blank" rel="noopener"><span data-i18n="repo">GitHub repository</span> <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+            </div>
+          </div>
+          <figure class="project__visual panel">
+            <div class="pose" data-pose>
+              <video class="pose__video" src="assets/video/pose-hrnet.mp4" poster="assets/video/pose-hrnet.jpg" muted loop playsinline preload="metadata" aria-label="HRNet output: skeleton detected on a forehand"></video>
+              <canvas class="pose__chart" data-pose-chart aria-label="Right-wrist speed, frame by frame"></canvas>
+              <p class="pose__read mono-label" data-pose-read>frame 000 · v = 0.0 px/f</p>
+            </div>
+            <figcaption class="viz__cap" data-i18n="p2.cap">Actual notebook output: HRNet skeleton on a forehand, then right-wrist speed (raw and smoothed). Hover the curve (or drag a finger along it) to scrub the video.</figcaption>
+          </figure>
+        </article>
+
+        <!-- Projet 03 : Gamma & Bêta -->
+        <article class="project" id="p-gamma">
+          <div class="project__text">
+            <p class="project__idx mono-label"><span data-i18n="p3.when">Supervised project · May 2025</span></p>
+            <h3 class="project__title" data-i18n="p3.title">Gamma &amp; Beta</h3>
+            <p class="project__ctx mono-label" data-i18n="p3.ctx">University of Toulouse - supervised by Patrice Lassère, with B. Babu and J. Claux</p>
+            <p class="project__desc" data-i18n="p3.desc">From Euler’s integrals to the volume of balls in <em>n</em> dimensions: a journey through two special functions - definitions, analytic continuation, proofs of the fundamental theorems, applications to probability.</p>
+            <blockquote class="quote">« I could never resist the challenge of a definite integral. » <cite>- G. H. Hardy</cite></blockquote>
+            <dl class="figures">
+              <div><dt>40</dt><dd data-i18n="p3.f1">pages of scientific report, in LaTeX (in French)</dd></div>
+              <div><dt>18/20</dt><dd data-i18n="p3.f2">final grade</dd></div>
+            </dl>
+            <div class="project__links">
+              <a class="btn" href="Exploration des fonctions Gamma et Bêta.pdf" target="_blank" rel="noopener"><span data-i18n="p1.report">Read the report</span> <small>PDF · 42 p.</small></a>
+            </div>
+          </div>
+          <figure class="project__visual panel">
+            <canvas class="viz" data-viz="gamma" aria-label="Plot of Euler's Gamma function and its poles"></canvas>
+            <figcaption class="viz__cap">Γ(x) = ∫₀<sup>∞</sup> t<sup>x−1</sup> e<sup>−t</sup> dt</figcaption>
+          </figure>
+        </article>
+
+        <!-- Projet 04 : atelier -->
+        <article class="project project--atelier" id="p-atelier">
+          <div class="project__text">
+            <p class="project__idx mono-label"><span data-i18n="p4.when">Ongoing</span></p>
+            <h3 class="project__title" data-i18n="p4.title">Workshop</h3>
+            <p class="project__desc" data-i18n="p4.desc">What’s on the workbench right now - experiments, not products yet.</p>
+          </div>
+          <ol class="workbench">
+            <li>
+              <span class="mono-label">C++ · JUCE</span>
+              <a href="https://github.com/ctrlpierre/juce_learning" target="_blank" rel="noopener"><b data-i18n="p4.a.t">Towards a VST3 plugin</b> <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+              <p data-i18n="p4.a.d">First steps with JUCE to write my own effects and instruments.</p>
+            </li>
+            <li>
+              <span class="mono-label">C++20 · DSP</span>
+              <span class="wb-title"><b data-i18n="p4.s.t">A DJ sampler</b></span>
+              <p data-i18n="p4.s.d">The engine of an all-in-one sampler built for DJing: two decks, a crossfader, a step sequencer with parameter locks and tempo-synced playback, plus a PC simulator skinned with my own drawings. Private repository for now.</p>
+            </li>
+            <li>
+              <span class="mono-label">Java · EMF</span>
+              <a href="https://github.com/ctrlpierre/simplepdl-to-petrinet" target="_blank" rel="noopener"><b data-i18n="p4.c.t">SimplePDL → Petri nets</b> <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+              <p data-i18n="p4.c.d">Model-driven engineering: turning a process model into a Petri net to verify it.</p>
+            </li>
+          </ol>
+        </article>
+        </div>
+      </section>
+
+      <!-- ================================================================ 03 · PARCOURS -->
+      <section id="parcours" class="path sec">
+        <h2 class="big-title" data-i18n="path.title">My background</h2>
+        <div class="path__cols">
+          <div>
+            <h3 class="mono-label path__h" data-i18n="path.exp">Experience</h3>
+            <ol class="timeline">
+              <li>
+                <time class="mono-label" data-i18n="path.e1.when">Jan. - June 2026</time>
+                <div>
+                  <p class="timeline__t"><b data-i18n="path.e1.t">Research intern - inverse audio synthesis</b></p>
+                  <p class="timeline__w"><a href="https://www.irit.fr/" target="_blank" rel="noopener"><img src="assets/img/logo-irit.png" alt="" width="28" height="28" loading="lazy" /><span data-i18n="path.e1.lab">IRIT, SAMoVA team</span></a> · Toulouse</p>
+                  <p data-i18n="path.e1.d">Neural network inferring a synthesizer’s parameters from a spectrogram; DSP pipelines; PyTorch, Pyo, TorchSynth.</p>
+                </div>
+              </li>
+              <li>
+                <time class="mono-label" data-i18n="path.e2.when">summers 2023 - 2026</time>
+                <div>
+                  <p class="timeline__t"><b data-i18n="path.e2.t">Operator &amp; technical assistant in industrial IT</b></p>
+                  <p class="timeline__w"><a href="https://www.aria-seprolec.fr/" target="_blank" rel="noopener"><img src="assets/img/logo-aria.png" alt="" width="22" height="28" loading="lazy" />ARIA Électronique</a> · Verniolle</p>
+                  <p data-i18n="path.e2.d">Maintenance-management database (Mainti4), production automation with VBA, finishing of electronic boards (moulding, gluing, varnishing) and quality control.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="mono-label path__h" data-i18n="path.edu">Education</h3>
+            <ol class="timeline">
+              <li>
+                <time class="mono-label" data-i18n="path.f1.when">2026 - now</time>
+                <div>
+                  <p class="timeline__t"><b data-i18n="path.f1.t">2nd-year engineering student, Computer Science</b></p>
+                  <p class="timeline__w"><a href="https://www.enseeiht.fr/" target="_blank" rel="noopener"><img src="assets/img/logo-n7.png" alt="" width="28" height="28" loading="lazy" />ENSEEIHT, Toulouse INP</a></p>
+                  <p data-i18n="path.f1.d">Image &amp; Multimedia track.</p>
+                </div>
+              </li>
+              <li>
+                <time class="mono-label">2023 - 2026</time>
+                <div>
+                  <p class="timeline__t"><b data-i18n="path.f2.t">Double Bachelor’s in Mathematics &amp; Computer Science</b></p>
+                  <p class="timeline__w"><a href="https://www.utoulouse.fr/decouvrir-nos-diplomes/licence-parcours-mathematiques-informatique-en-double-licence-midl" target="_blank" rel="noopener"><img src="assets/img/logo-paulsab.png" alt="" width="26" height="28" loading="lazy" /><span data-i18n="path.f2.uni">University of Toulouse</span></a></p>
+                  <p data-i18n="path.f2.d">Differential equations, inferential statistics, analysis, linear algebra, algorithms, AI, systems, networks.</p>
+                </div>
+              </li>
+              <li>
+                <time class="mono-label">2022 - 2023</time>
+                <div>
+                  <p class="timeline__t"><b data-i18n="path.f3.t">French Baccalauréat, highest honours</b></p>
+                  <p class="timeline__w">Lycée Gabriel Fauré · Foix</p>
+                  <p data-i18n="path.f3.d">Mathematics (19/20) and Computer Science (20/20) majors.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ 04 · INSTRUMENTS -->
+      <section id="outils" class="tools sec">
+        <h2 class="big-title" data-i18n="tools.title">The rack</h2>
+        <div class="rack">
+          <div class="rack__mod">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.lang">Languages</span></h3>
+            <ul class="chips"><li>Python</li><li>C / C++</li><li>Java</li><li>JavaScript</li><li>OCaml</li><li>Rocq</li><li>SQL</li><li>Assembleur x64 · ARM</li><li>VBA</li><li>LaTeX</li></ul>
+          </div>
+          <div class="rack__mod">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.ai">AI &amp; data</span></h3>
+            <ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>OpenCV</li><li>MMPose</li></ul>
+          </div>
+          <div class="rack__mod">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.audio">Sound &amp; signal</span></h3>
+            <ul class="chips"><li>DSP</li><li>Pyo</li><li>TorchSynth</li><li>JUCE</li><li>Ableton Live</li><li>FL Studio</li><li>Rekordbox</li></ul>
+          </div>
+          <div class="rack__mod">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.dev">Tools</span></h3>
+            <ul class="chips"><li>Git</li><li>Unix</li><li>Conda</li><li>three.js</li></ul>
+          </div>
+          <div class="rack__mod rack__mod--wide">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.maths">Theory</span></h3>
+            <ul class="chips" data-i18n="tools.maths.list"><li>Analysis</li><li>Linear algebra</li><li>Probability</li><li>Inferential statistics</li><li>Differential equations</li><li>Algorithms &amp; complexity</li><li>Systems &amp; networks</li></ul>
+          </div>
+          <div class="rack__mod">
+            <h3 class="mono-label"><span class="led"></span><span data-i18n="tools.langs">Spoken</span></h3>
+            <ul class="chips" data-i18n="tools.langs.list"><li>French - native</li><li>English - B2</li><li>Spanish - A2</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ HORS-CHAMP -->
+      <section class="offstage" aria-label="Off stage">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track" data-i18n="off.track"><span>Music production</span><span class="light">sound design</span><span>DJing - CAn7 club</span><span class="light">running</span><span>half-marathon</span><span class="light">swimming</span></div>
+        </div>
+        <p class="offstage__txt" data-i18n="off.txt">When I’m not coding, I produce in Ableton and FL Studio, DJ with the CAn7 club, and train for a half-marathon.</p>
+      </section>
+
+      <!-- ================================================================ 05 · CV -->
+      <section id="cv" class="cv sec">
+        <div class="cv__text">
+          <h2 class="big-title" data-i18n="cv.title">One page, the essentials</h2>
+          <p class="lede" data-i18n="cv.lede">Education, experience, projects and skills on a single sheet (in French). Tap the preview to enlarge it.</p>
+          <a href="CV_Pierre_Parodi.pdf" download="CV_Pierre_Parodi.pdf" class="btn btn--solid"><span data-i18n="cv.dl">Download the CV</span> <small>PDF</small></a>
+        </div>
+        <button type="button" class="cv__preview" aria-label="Enlarge the CV">
+          <img src="CV_Pierre_Parodi.png" alt="Preview of Pierre Parodi's CV" width="1654" height="2339" loading="lazy" />
+        </button>
+      </section>
+    </main>
+
+    <!-- ================================================================ 06 · CONTACT / PIED DE PAGE -->
+    <footer id="contact" class="foot">
+      <p class="foot__ask" data-i18n="foot.ask">An audio R&amp;D internship, a project, an idea for a sound?</p>
+      <a class="foot__mail" href="#contact" data-mail-open><span data-i18n="foot.write">Write to me</span> <span aria-hidden="true">→</span></a>
+      <div class="foot__cols">
+        <div>
+          <h3 class="mono-label" data-i18n="foot.nav">Navigation</h3>
+          <a href="#presentation" data-i18n="nav.presentation">About</a><a href="#projets" data-i18n="nav.projets">Projects</a><a href="#parcours" data-i18n="nav.parcours">Path</a><a href="#cv">CV</a>
+        </div>
+        <div>
+          <h3 class="mono-label" data-i18n="foot.follow">Follow</h3>
+          <a href="https://www.linkedin.com/in/pierre-parodi" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a href="https://github.com/ctrlpierre" target="_blank" rel="noopener">GitHub <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+        </div>
+        <div>
+          <h3 class="mono-label">Contact</h3>
+          <a href="#contact" role="button" data-mail-reveal data-i18n="foot.reveal">Show e-mail address</a><span>Toulouse, France</span>
+        </div>
+        <div>
+          <h3 class="mono-label" data-i18n="foot.now">Now</h3>
+          <span data-i18n="foot.now.t">Looking for a 2 to 3-month internship from June 2027 - audio R&amp;D, music tech, in France or abroad.</span>
+        </div>
+      </div>
+      <div class="foot__sig"><span class="sig" aria-hidden="true"></span></div>
+      <p class="foot__legal mono-label"><span>© 2026 Pierre Parodi</span><span>Toulouse</span></p>
+    </footer>
+
+    <!-- Agrandissement du CV -->
+    <div id="cv-modal" class="cv-modal" role="dialog" aria-modal="true" aria-label="Pierre Parodi's CV" hidden>
+      <button type="button" class="cv-modal__close" aria-label="Close">×</button>
+      <img class="cv-modal__img" id="cv-modal-img" alt="Pierre Parodi's CV" />
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/effects/AsciiEffect.js" integrity="sha384-v2utU/mJ83Ua24vqDnNku8nL2rO/1hPm9H2sgdjT6v+syzilqJUCvLZWdF1pMsLX" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/code-rain.js" defer></script>
+    <script src="js/visuals.js" defer></script>
+    <script src="js/ascii-td3.js" defer></script>
   </body>
 </html>
