@@ -106,7 +106,7 @@
   // précédente) : un petit rond cerclé de noir suit le pointeur. Sur un « détail » (texte, chiffres, étiquettes,
   // boutons, visuel…), le rond disparaît et une zone de la même couleur, au même trait noir, apparaît sous le détail ;
   // le rond revient, de la même couleur, quand on quitte le détail.
-  const DETAIL = ".project__idx, .project__ctx, .project__desc, .quote, .figures > div, .tags li, .project__links .btn, .workbench li";
+  const DETAIL = ".project__idx, .project__ctx, .project__desc, .figures > div, .tags li, .project__links .btn, .workbench li";
   let lastGlow = null;
   // Variante « en raccord » d'une teinte : même famille de couleur, décalée de 12 à 35°
   function harmonize(base) {
