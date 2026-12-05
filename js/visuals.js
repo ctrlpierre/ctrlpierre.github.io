@@ -8,7 +8,7 @@
   const reduce = (window.PP && window.PP.reduceMotion) || false;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
   const MONO = '"IBM Plex Mono", Consolas, monospace';
-  const SANS = '"Jost", "Futura PT", Futura, sans-serif';
+  const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
   // Couleurs des visuels « en raccord » avec le rond du curseur de leur section (main.js) :
   // tracés dans la teinte du rond (version lisible sur blanc), accents dans une teinte voisine.
   const PP = window.PP || {};

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Pierre Parodi - portfolio
-   Blanc pur + aplats de couleur par projet (esprit Ableton), Jost (géométrique, façon Futura)
+   Blanc, gris foncé et couleur au survol ; Helvetica
    et IBM Plex Mono pour le nom et les étiquettes (le code, fil rouge du site).
    ========================================================================== */
 
@@ -17,7 +17,7 @@
   --dark-line: rgba(242, 242, 242, 0.22);
 
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --sans: "Jost", "Futura PT", Futura, "Century Gothic", "Avenir Next", sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; /* Helvetica (Apple) ; Arial ailleurs */
 
   --gutter: clamp(16px, 4.5vw, 64px);
   --hdr: 68px;
@@ -157,7 +157,7 @@ main, .foot { position: relative; z-index: 1; }
   font-size: clamp(2.8rem, 8.4vw, 9.4rem); line-height: 0.92; letter-spacing: 0.01em; margin-left: -0.04em;
 }
 .hero-letter { display: inline-block; transition: transform 0.2s var(--ease); }
-.hero__role { margin-top: 24px; font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 500; max-width: 60ch; }
+.hero__role { margin-top: 24px; font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 500; } /* toute la ligne si la place le permet */
 .hero__tagline { margin-top: clamp(26px, 5vh, 56px); font-weight: 500; font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -0.03em; }
 .status {
   margin-top: clamp(26px, 5vh, 44px); align-self: flex-start;
